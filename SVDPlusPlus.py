@@ -66,7 +66,7 @@ def prediction(P,Q):
     return np.dot(P.T,Q)
 
 def rmse(I, R, item_by_users,average, Q, P, Y, B_U, B_I):
-    users, items = R.nonzero()
+    users, items = I.nonzero()
     sum = 0
     for u, i in zip(users, items):  # 75000 times
         n_u = len(users[users == u])
@@ -80,7 +80,7 @@ def rmse(I, R, item_by_users,average, Q, P, Y, B_U, B_I):
         pPlusY = np.add(pPlusY / np.sqrt(n_u), P[:, u])
         error = R[u, i] - (average + B_U[u] + B_I[i] + prediction(pPlusY, Q[:, i]))
         sum += error**2
-    return np.sqrt(sum/len(R[R > 0]))
+    return np.sqrt(sum/np.sum(I))
 
 def plotRMSE(n_epochs,train_errors,test_errors):
     plt.plot(range(n_epochs), train_errors, marker='o', label='Training Data')
